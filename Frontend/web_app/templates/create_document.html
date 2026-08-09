@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Documento - Flujo de Firmas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #333; margin-bottom: 20px; }
+        .nav-links { margin-bottom: 30px; }
+        .nav-links a { 
+            display: inline-block; 
+            padding: 10px 20px; 
+            margin-right: 10px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 5px;
+        }
+        .nav-links a:hover { background: #0056b3; }
+        .card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        form { margin-top: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input, textarea, select { 
+            width: 100%; 
+            padding: 10px; 
+            margin-bottom: 15px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px;
+        }
+        textarea { height: 300px; resize: vertical; font-family: monospace; }
+        button { 
+            padding: 10px 20px; 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background: #0056b3; }
+        .btn-cancel { background: #6c757d; margin-left: 10px; }
+        .btn-cancel:hover { background: #545b62; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Crear Nuevo Documento</h1>
+        
+        <div class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="javascript:history.back()">Volver</a>
+        </div>
+        
+        <div class="card">
+            <h2>Formulario de Creación</h2>
+            
+            <form method="post">
+                <label for="flow_id">Flow ID:</label>
+                <input type="text" id="flow_id" name="flow_id" required placeholder="Ej: 123e4567-e89b-12d3-a456-426614174000">
+                
+                <label for="document_name">Nombre del Documento:</label>
+                <input type="text" id="document_name" name="document_name" required placeholder="Ej: Contrato de Servicios">
+                
+                <label for="document_type">Tipo de Documento:</label>
+                <select id="document_type" name="document_type" required>
+                    <option value="">Seleccione un tipo</option>
+                    <option value="Contract">Contrato</option>
+                    <option value="Agreement">Acuerdo</option>
+                    <option value="Resolution">Resolución</option>
+                    <option value="Certificate">Certificado</option>
+                    <option value="Other">Otro</option>
+                </select>
+                
+                <label for="xml_content">Contenido XML:</label>
+                <textarea id="xml_content" name="xml_content" required placeholder="<document>
+  <header>
+    <title>Título del Documento</title>
+    <date>2024-01-01</date>
+  </header>
+  <body>
+    <content>Contenido del documento...</content>
+  </body>
+</document>"></textarea>
+                
+                <label for="created_by">Created By (User ID):</label>
+                <input type="text" id="created_by" name="created_by" required placeholder="Ej: 123e4567-e89b-12d3-a456-426614174000">
+                
+                <div style="margin-top: 20px;">
+                    <button type="submit">Crear Documento</button>
+                    <a href="javascript:history.back()" class="btn-cancel" style="padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 5px;">Cancelar</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h3>Información Importante</h3>
+            <ul style="margin-left: 20px; margin-top: 10px; color: #666;">
+                <li>El documento será creado en la primera etapa del flujo especificado.</li>
+                <li>Los usuarios asignados a esa etapa recibirán una tarea en su bandeja de entrada.</li>
+                <li>El contenido XML debe ser válido y bien formado.</li>
+                <li>Una vez creado, el documento no puede ser eliminado, solo rechazado durante el flujo.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

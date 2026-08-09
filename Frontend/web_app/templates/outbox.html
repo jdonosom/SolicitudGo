@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandeja de Salida - Flujo de Firmas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #333; margin-bottom: 20px; }
+        .nav-links { margin-bottom: 30px; }
+        .nav-links a { 
+            display: inline-block; 
+            padding: 10px 20px; 
+            margin-right: 10px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 5px;
+        }
+        .nav-links a:hover { background: #0056b3; }
+        .card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; }
+        .status-completed { color: #28a745; font-weight: bold; }
+        .status-rejected { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bandeja de Salida</h1>
+        
+        <div class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="/inbox/{{ user_id }}">Bandeja de Entrada</a>
+            <a href="/create_document">Crear Documento</a>
+        </div>
+        
+        <div class="card">
+            <h2>Documentos Gestionados</h2>
+            
+            {% if tasks %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Tipo</th>
+                        <th>Flujo</th>
+                        <th>Etapa</th>
+                        <th>Estado</th>
+                        <th>Fecha Completado</th>
+                        <th>Comentarios</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.documentName }}</td>
+                        <td>{{ task.documentType }}</td>
+                        <td>{{ task.flowName }}</td>
+                        <td>{{ task.stageName }}</td>
+                        <td>
+                            {% if task.status == 'Completed' %}
+                                <span class="status-completed">Completado</span>
+                            {% elif task.status == 'Rejected' %}
+                                <span class="status-rejected">Rechazado</span>
+                            {% else %}
+                                {{ task.status }}
+                            {% endif %}
+                        </td>
+                        <td>{{ task.completedAt[:19] if task.completedAt else 'N/A' }}</td>
+                        <td>{{ task.completionComments or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="margin-top: 20px; color: #666;">No hay documentos en su bandeja de salida.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

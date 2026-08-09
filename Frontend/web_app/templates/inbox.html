@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandeja de Entrada - Flujo de Firmas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #333; margin-bottom: 20px; }
+        .nav-links { margin-bottom: 30px; }
+        .nav-links a { 
+            display: inline-block; 
+            padding: 10px 20px; 
+            margin-right: 10px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 5px;
+        }
+        .nav-links a:hover { background: #0056b3; }
+        .card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; }
+        .btn-sm { padding: 5px 10px; font-size: 14px; text-decoration: none; border-radius: 3px; }
+        .btn-success { background: #28a745; color: white; border: none; cursor: pointer; }
+        .btn-danger { background: #dc3545; color: white; border: none; cursor: pointer; }
+        .priority-high { color: #dc3545; font-weight: bold; }
+        .priority-medium { color: #ffc107; font-weight: bold; }
+        .priority-low { color: #28a745; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bandeja de Entrada</h1>
+        
+        <div class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="/outbox/{{ user_id }}">Bandeja de Salida</a>
+            <a href="/create_document">Crear Documento</a>
+        </div>
+        
+        <div class="card">
+            <h2>Documentos Pendientes por Firmar</h2>
+            
+            {% if tasks %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Tipo</th>
+                        <th>Flujo</th>
+                        <th>Etapa</th>
+                        <th>Prioridad</th>
+                        <th>Vencimiento</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.documentName }}</td>
+                        <td>{{ task.documentType }}</td>
+                        <td>{{ task.flowName }}</td>
+                        <td>{{ task.stageName }} ({{ task.stageOrder }})</td>
+                        <td>
+                            {% if task.priority <= 3 %}
+                                <span class="priority-high">{{ task.priority }}</span>
+                            {% elif task.priority <= 7 %}
+                                <span class="priority-medium">{{ task.priority }}</span>
+                            {% else %}
+                                <span class="priority-low">{{ task.priority }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ task.dueDate[:10] if task.dueDate else 'N/A' }}</td>
+                        <td>
+                            <a href="/sign/{{ task.taskId }}" class="btn-sm btn-success">Firmar</a>
+                            <form action="/reject/{{ task.taskId }}" method="post" style="display: inline;">
+                                <input type="hidden" name="user_id" value="{{ user_id }}">
+                                <input type="hidden" name="comments" value="Rechazado desde bandeja">
+                                <button type="submit" class="btn-sm btn-danger">Rechazar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="margin-top: 20px; color: #666;">No hay documentos pendientes en su bandeja de entrada.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
