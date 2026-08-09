@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firmar Documento - Flujo de Firmas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #333; margin-bottom: 20px; }
+        .nav-links { margin-bottom: 30px; }
+        .nav-links a { 
+            display: inline-block; 
+            padding: 10px 20px; 
+            margin-right: 10px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 5px;
+        }
+        .nav-links a:hover { background: #0056b3; }
+        .card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        form { margin-top: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input, textarea { 
+            width: 100%; 
+            padding: 10px; 
+            margin-bottom: 15px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        textarea { height: 200px; resize: vertical; }
+        button { 
+            padding: 10px 20px; 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background: #0056b3; }
+        .btn-cancel { background: #6c757d; margin-left: 10px; }
+        .btn-cancel:hover { background: #545b62; }
+        .xml-preview { 
+            background: #f8f9fa; 
+            padding: 15px; 
+            border-radius: 5px; 
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Firmar Documento</h1>
+        
+        <div class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="javascript:history.back()">Volver</a>
+        </div>
+        
+        <div class="card">
+            <h2>Formulario de Firma</h2>
+            
+            <form method="post">
+                <input type="hidden" name="user_id" value="">
+                
+                <label for="task_id">Task ID:</label>
+                <input type="text" id="task_id" value="{{ task_id }}" readonly>
+                
+                <label for="user_id_input">User ID:</label>
+                <input type="text" id="user_id_input" name="user_id" required placeholder="Ingrese su User ID">
+                
+                <label for="signature_data">Datos de Firma Digital:</label>
+                <textarea id="signature_data" name="signature_data" required placeholder="Ingrese los datos de su firma digital (certificado, hash, etc.)"></textarea>
+                
+                <label for="comments">Comentarios (opcional):</label>
+                <textarea id="comments" name="comments" style="height: 80px;" placeholder="Comentarios adicionales sobre la firma"></textarea>
+                
+                <div style="margin-top: 20px;">
+                    <button type="submit">Firmar Documento</button>
+                    <a href="javascript:history.back()" class="btn-cancel" style="padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 5px;">Cancelar</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h3>Información Importante</h3>
+            <ul style="margin-left: 20px; margin-top: 10px; color: #666;">
+                <li>La firma es irreversible una vez confirmada.</li>
+                <li>Asegúrese de verificar el contenido del documento antes de firmar.</li>
+                <li>Los datos de firma deben incluir información válida del certificado digital.</li>
+                <li>Su dirección IP será registrada con la firma.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentos Publicados - Flujo de Firmas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #333; margin-bottom: 20px; }
+        .nav-links { margin-bottom: 30px; }
+        .nav-links a { 
+            display: inline-block; 
+            padding: 10px 20px; 
+            margin-right: 10px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 5px;
+        }
+        .nav-links a:hover { background: #0056b3; }
+        .card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; }
+        .btn-view { 
+            padding: 5px 10px; 
+            background: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .btn-view:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Documentos Publicados</h1>
+        
+        <div class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="/create_document">Crear Documento</a>
+        </div>
+        
+        <div class="card">
+            <h2>Lista de Documentos Publicados</h2>
+            
+            {% if documents %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Flujo</th>
+                        <th>Fecha Publicación</th>
+                        <th>PDF</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doc in documents %}
+                    <tr>
+                        <td>{{ doc.documentName }}</td>
+                        <td>{{ doc.documentType }}</td>
+                        <td>{{ doc.flowName }}</td>
+                        <td>{{ doc.publishedAt[:10] if doc.publishedAt else 'N/A' }}</td>
+                        <td>{{ 'Disponible' if doc.pdfPath else 'No generado' }}</td>
+                        <td>
+                            <a href="/document/{{ doc.documentId }}" class="btn-view">Ver</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="margin-top: 20px; color: #666;">
+                No hay documentos publicados actualmente. 
+                Los documentos aparecen aquí una vez completado todo el flujo de firmas.
+            </p>
+            {% endif %}
+        </div>
+        
+        <div class="card">
+            <h3>Información sobre Documentos Publicados</h3>
+            <ul style="margin-left: 20px; margin-top: 10px; color: #666;">
+                <li>Los documentos publicados son inmutables y no pueden ser modificados.</li>
+                <li>Cada documento contiene el XML firmado digitalmente por todos los participantes del flujo.</li>
+                <li>El PDF generado es la versión oficial para distribución externa.</li>
+                <li>La trazabilidad completa del flujo de firmas está disponible en los detalles de cada documento.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
